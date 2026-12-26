@@ -23,7 +23,7 @@ const en = {
     upper: 'Upper floor', upperNote: "Main bedroom 4.3 × 3.9 m, kids' bedroom 4.3 × 3.3 m",
   },
   cut: {
-    title: 'Cut in half.', text: 'The same house, sliced through the living room. The upper floor extends 3 metres to the side and becomes the carport roof.',
+    title: 'Section.', text: 'The same house, sliced through the living room. The upper floor extends 3 metres to the side and becomes the carport roof.',
     alt: 'Section through the house: living room, kitchen, stairs and dining area on the ground floor; roof terrace, study and bedroom above; carport on the right',
     height: '6.7 m',
     nums: [['140 m²', 'Floor area, two levels'], ['281 m²', 'Plot, 18 × 15.6 m'], ['26 m²', 'Roof terrace'], ['2', 'Bedrooms']],
@@ -69,7 +69,7 @@ const id = {
     upper: 'Lantai atas', upperNote: 'Kamar utama 4,3 × 3,9 m, kamar anak 4,3 × 3,3 m',
   },
   cut: {
-    title: 'Dibelah dua.', text: 'Rumah yang sama, dipotong tepat di ruang keluarga. Lantai atas menjorok 3 meter ke samping dan menjadi atap carport.',
+    title: 'Potongan.', text: 'Rumah yang sama, dipotong tepat di ruang keluarga. Lantai atas menjorok 3 meter ke samping dan menjadi atap carport.',
     alt: 'Potongan rumah: ruang keluarga, dapur, tangga, dan ruang makan di lantai bawah; teras atap, ruang kerja, dan kamar tidur di atasnya; carport di kanan',
     height: '6,7 m',
     nums: [['140 m²', 'Luas lantai, dua tingkat'], ['281 m²', 'Lahan, 18 × 15,6 m'], ['26 m²', 'Teras atap'], ['2', 'Kamar tidur']],

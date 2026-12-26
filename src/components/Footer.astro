@@ -1,5 +1,4 @@
 ---
-import Lang from './Lang.astro';
 import { texts } from '../i18n.js';
 
 const { nav, footer } = texts[Astro.currentLocale];
@@ -20,5 +19,5 @@ const { nav, footer } = texts[Astro.currentLocale];
       <path pathLength="1" d="M90 499V330M90 400L60 366M90 380L118 350M90 340C30 350 12 300 40 268C30 220 80 190 108 222C150 216 168 270 144 300C150 336 118 346 90 340Z"/>
     </svg>
   </div>
-  <div class="foot-end"><a class="brand" href="#top">Modern Villa</a><span>© {new Date().getFullYear()}</span><Lang /></div>
+  <div class="foot-end"><a class="brand" href="#top">Modern Villa</a><span>© {new Date().getFullYear()}</span></div>
 </footer>
