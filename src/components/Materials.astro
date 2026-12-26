@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import facade from '../assets/facade.webp';
+import { texts } from '../i18n.js';
+
+const t = texts[Astro.currentLocale].mats;
+---
+<section class="mats" id="materials">
+  <div class="mats-text">
+    <h2>{t.title}</h2>
+    <dl>{t.list.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+  </div>
+  <figure class="shot"><Image src={facade} widths={[480, 800, 1024]} sizes="(max-width: 800px) 100vw, 45vw" alt={t.alt} /></figure>
+</section>

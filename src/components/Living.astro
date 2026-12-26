@@ -1,0 +1,8 @@
+---
+import { Image } from 'astro:assets';
+import living from '../assets/living.webp';
+import { texts } from '../i18n.js';
+
+const t = texts[Astro.currentLocale].living;
+---
+<figure class="wide"><div class="shot"><Image src={living} widths={[480, 800, 1344]} sizes="(max-width: 800px) 110vw, 70vw" alt={t.alt} /></div><figcaption>{t.text}</figcaption></figure>

@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import stairs from '../assets/stairs.webp';
+import study from '../assets/study.webp';
+import { texts } from '../i18n.js';
+
+const t = texts[Astro.currentLocale].light;
+---
+<section class="light">
+  <figure class="shot stair"><Image src={stairs} widths={[480, 895]} sizes="(max-width: 800px) 88vw, 40vw" alt={t.stairs} /></figure>
+  <div class="light-text">
+    <h2>{t.title}</h2>
+    <p>{t.text}</p>
+    <figure class="shot study"><Image src={study} widths={[480, 800, 1152]} sizes="(max-width: 800px) 88vw, 400px" alt={t.study} /></figure>
+  </div>
+</section>

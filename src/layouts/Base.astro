@@ -1,0 +1,26 @@
+---
+import '@fontsource-variable/jost';
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import model from '../assets/modern-villa.glb?url';
+
+const { title, description } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang={Astro.currentLocale}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`}>
+    <link rel="preload" href={model} as="fetch" crossorigin>
+  </head>
+  <body>
+    <main><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/reveal.js';
+    </script>
+  </body>
+</html>

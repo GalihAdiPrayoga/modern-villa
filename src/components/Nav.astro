@@ -1,0 +1,12 @@
+---
+import Lang from './Lang.astro';
+import { texts } from '../i18n.js';
+
+const t = texts[Astro.currentLocale].nav;
+---
+<nav class="nav" aria-label={t.label}>
+  <a class="brand" href="#top">Modern Villa</a>
+  <a href="#floor-plan">{t.plan}</a><a href="#section">{t.section}</a><a href="#materials">{t.materials}</a><a href="#engineer">{t.engineer}</a>
+  <Lang />
+  <a class="get" href="#download">{t.download}</a>
+</nav>

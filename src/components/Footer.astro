@@ -1,0 +1,24 @@
+---
+import Lang from './Lang.astro';
+import { texts } from '../i18n.js';
+
+const { nav, footer } = texts[Astro.currentLocale];
+---
+<footer class="foot">
+  <div class="foot-main">
+    <div class="foot-text">
+      <p>{footer.text}</p>
+      <nav aria-label={footer.label}>
+        <a href="#floor-plan">{nav.plan}</a><a href="#section">{nav.section}</a><a href="#materials">{nav.materials}</a><a href="#engineer">{nav.engineer}</a><a href="#download">{nav.download}</a>
+      </nav>
+    </div>
+    <!-- Vila sebagai gambar garis, berdiri di atas garis tanah; ukurannya mengikuti gambar potongan -->
+    <svg class="foot-villa" viewBox="0 0 1240 500" aria-hidden="true">
+      <path pathLength="1" d="M200 499V264H970V499M176 264V250H514M514 250H1198V18H514ZM482 18V6H1230V18ZM1076 264V499"/>
+      <path class="fine" pathLength="1" d="M182 250V180H514M240 499V300H560V499M320 300V499M400 300V499M480 300V499M640 499V310H720V499M790 499V300H930V499M860 300V499M820 226V60H1150V226ZM930 60V226M1040 60V226M970 264H1198"/>
+      <path class="fine" pathLength="1" d="M550 236V44M568 236V44M586 236V44M604 236V44M622 236V44M640 236V44M658 236V44M676 236V44M694 236V44M712 236V44M730 236V44M748 236V44M766 236V44"/>
+      <path pathLength="1" d="M90 499V330M90 400L60 366M90 380L118 350M90 340C30 350 12 300 40 268C30 220 80 190 108 222C150 216 168 270 144 300C150 336 118 346 90 340Z"/>
+    </svg>
+  </div>
+  <div class="foot-end"><a class="brand" href="#top">Modern Villa</a><span>© {new Date().getFullYear()}</span><Lang /></div>
+</footer>

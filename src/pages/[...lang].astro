@@ -1,0 +1,22 @@
+---
+import { texts } from '../i18n.js';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Shadows from '../components/Shadows.astro';
+import Living from '../components/Living.astro';
+import Materials from '../components/Materials.astro';
+import Engineer from '../components/Engineer.astro';
+import Download from '../components/Download.astro';
+
+export const getStaticPaths = () => [{ params: { lang: undefined } }, { params: { lang: 'id' } }];
+---
+<Base title="Modern Villa" description={texts[Astro.currentLocale].description}>
+  <Hero />
+  <Section />
+  <Shadows />
+  <Living />
+  <Materials />
+  <Engineer />
+  <Download />
+</Base>

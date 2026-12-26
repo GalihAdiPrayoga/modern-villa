@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import engineers from '../assets/engineers.webp';
+import { texts } from '../i18n.js';
+
+const t = texts[Astro.currentLocale].crew;
+---
+<section class="crew" id="engineer">
+  <h2>{t.title}</h2>
+  <p>{t.text}</p>
+  <Image src={engineers} widths={[480, 800, engineers.width]} sizes="(max-width: 800px) 94vw, 640px" alt={t.alt} />
+  <dl>{t.list.map(([term, text]) => <div><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+</section>

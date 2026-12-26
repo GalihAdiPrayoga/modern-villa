@@ -1,0 +1,61 @@
+---
+import Nav from './Nav.astro';
+import { texts } from '../i18n.js';
+
+const t = texts[Astro.currentLocale];
+// kapan tiap teks tampil: mulai, selesai (progres scroll)
+const times = ['-1,.07', '.2,.36', '.49,.64', '.75,.83', '.92,1.06', '1.47,9'];
+---
+<div class="pin" id="top">
+  <div id="floor-plan"></div>
+  <section class="stage" data-rooms={JSON.stringify(t.rooms)}>
+    <Nav />
+    <canvas tabindex="0" role="slider" aria-label={t.rotate} aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas>
+    {t.caps.map(([title, text], i) => {
+      const Title = i ? 'h2' : 'h1';
+      return <div class:list={['cap', { top: i === 5 }]} data-t={times[i]}><Title>{title}</Title><p>{text}</p></div>;
+    })}
+    <svg class="arrows" aria-hidden="true"><defs><marker id="tip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1.5 1.5 8.5 5 1.5 8.5" stroke-width="1.6"/></marker></defs></svg>
+    <svg class="plan" role="img" aria-label={t.plan.label}>
+      <g class="p1">
+<path class="wall" pathLength="1" d="M-5.9 2.9V-3.9H3.9V2.9H-5.9"/><path class="wall" pathLength="1" d="M1.45-3.8V-1.45H2.1"/><path class="wall" pathLength="1" d="M2.95-1.45H3.8"/>
+<g class="ink">
+<rect class="deck" x="-6.1" y="3.05" width="5.55" height="2.2"/>
+<path class="thin" stroke-dasharray=".2 .15" d="M4.1-3.9H7V3.7H4.1"/>
+<path class="thin" d="M-1.7-3.8v.95M-1.5-3.8v.95M-1.3-3.8v.95M-1.1-3.8v.95M-.9-3.8v.95M-.7-3.8v.95M-.5-3.8v.95M-.3-3.8v.95M-.1-3.8v.95M.1-3.8v.95M.3-3.8v.95M.5-3.8v.95M.7-3.8v.95M.9-3.8v.95M1.1-3.8v.95M-1.7-2.85H1.1"/>
+<g class="furn"><path d="M-5.8-3.8h3.05v.6H-5.8z M-2.68-3.8h.7v.65h-.7z M-5-2.4h2.2v.95H-5z"/><path d="M-5.12-.75h2.82V.1h-1.75v1.5h-1.07z M-3.6.75h1.2v.7h-1.2z M-1.6.2h.4v1.9h-.4z"/><path d="M1.75-.25h1.5v1.6h-1.5z M1.88-.72h.44v.44h-.44z M2.68-.72h.44v.44h-.44z M1.88 1.38h.44v.44h-.44z M2.68 1.38h.44v.44h-.44z"/><path d="M1.5-2.6H2v.5h-.5z M3.3-2.5h.5v.8h-.5z M4.75-1.6h1.7v4.3h-1.7z"/></g>
+<path class="gap" d="M-5.5 2.9H-.9M0 2.9H1.1M1.8 2.9H3.6M-5.4-3.9H-2.4M2.1-3.9H3.1M-5.9-.9V2.3M3.9-.6V1.8"/>
+<path class="thin" d="M-5.5 2.9H-.9M1.8 2.9H3.6M-5.4-3.9H-2.4M2.1-3.9H3.1M-5.9-.9V2.3M3.9-.6V1.8M.02 2.9V1.8A1.1 1.1 0 0 1 1.1 2.9"/>
+<text x="-3.9" y="-2.72">{t.rooms.kitchen[0]}</text><text x="-3" y=".5">{t.rooms.living[0]}</text><text x="2.15" y=".7">{t.rooms.dining[0]}</text><text x="2.65" y="-3.05">{t.plan.bath}</text><text x="-.3" y="-2.25">{t.plan.stairs}</text><text x="5.6" y=".7">{t.plan.carport}</text><text x="-3.3" y="4.3">{t.plan.deck}</text>
+<text class="name" x="-6" y="6.5">{t.plan.ground}</text><text class="note" x="-6" y="7.25">{t.plan.groundNote}</text>
+</g>
+      </g>
+      <g class="p2">
+<path class="wall" pathLength="1" d="M-1.9 3.7V-3.9H6.9V3.7H-1.9"/><path class="wall" pathLength="1" d="M2.45-3.8V3.6"/><path class="wall" pathLength="1" d="M2.55-.4H6.8"/>
+<g class="ink">
+<rect class="deck" x="-5.9" y="-3.85" width="3.9" height="6.75"/>
+<path class="thin" d="M-2-4.1H-6.17V3.18H-2"/>
+<path class="thin" d="M-1.7-3.8h2.8v1h-2.8zM-1.3-3.8v1M-.9-3.8v1M-.5-3.8v1M-.1-3.8v1M.3-3.8v1M.7-3.8v1"/>
+<g class="furn"><path d="M4.6.75h2.1v1.8H4.6z M4.6-3.6h2.1v1.1H4.6z M3-3.75h1.2v.55H3z M2.55-.33H4.4V.2H2.55z"/><path d="M-.9 2.75h2v.7h-2z M-.12 2.28h.44v.44h-.44z M2.05 1.6h.35v1.9h-.35z M-.4-.45h.9V.5h-.9z"/><path d="M-5.5.55h.6v1.6h-.6z M-4.6.55h.6v1.6h-.6z M-5.8-3.75h3.2v.55h-3.2z"/></g>
+<path class="gap" d="M-1.5 3.7H1.7M3 3.7H6.5M-1.4-3.9H.8M3.6-3.9H5.8M-1.9-.6V2M6.9-3V-1.6M6.9 .3V2.6M2.45-1.95V-1.05M2.45 .55V1.45"/>
+<path class="thin" d="M-1.5 3.7H1.7M3 3.7H6.5M-1.4-3.9H.8M3.6-3.9H5.8M-1.9-.6V2M6.9-3V-1.6M6.9 .3V2.6"/>
+<text x="4.7" y="3.1">{t.rooms.main[0]}</text><text x="4.7" y="-1.4">{t.rooms.kids[0]}</text><text x="0" y="1.6">{t.rooms.study[0]}</text><text x="-4" y="-.8">{t.rooms.terrace[0]}</text>
+<text class="name" x="-6.17" y="6.5">{t.plan.upper}</text><text class="note" x="-6.17" y="7.25">{t.plan.upperNote}</text>
+</g>
+      </g>
+    </svg>
+    <div class="clock" data-phase="night" aria-hidden="true">
+      <span class="sky">
+        <svg class="night" viewBox="0 0 32 32"><path d="M26.5 19.5A11.5 11.5 0 1 1 12.5 5.5a9 9 0 0 0 14 14Z"/><path d="M22 5v5M19.5 7.5h5M27 12.5v2"/></svg>
+        <svg class="dawn" viewBox="0 0 32 32"><path d="M9 22a7 7 0 0 1 14 0M3 22h3M26 22h3M6.8 12.8l2.1 2.1M25.2 12.800l-2.1 2.1M3 27h26M16 11V3M12.5 6.5 16 3l3.5 3.5"/></svg>
+        <svg class="morning" viewBox="0 0 32 32"><path d="M8.2 15.5a5.5 5.5 0 1 1 9.3-4.500M12 2v2M4.2 5.200l1.4 1.400M1.5 13h2M19.8 5.200l-1.4 1.4"/><path d="M10 27a5 5 0 0 1-.4-10 7 7 0 0 1 13.3-1.200A5.7 5.7 0 0 1 23.5 27Z"/></svg>
+        <svg class="noon" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><path d="M16 3v3.5M16 25.5V29M3 16h3.5M25.5 16H29M6.8 6.8l2.5 2.5M22.7 22.7l2.5 2.5M6.8 25.2l2.5-2.5M22.7 9.3l2.5-2.5"/></svg>
+      </span>
+      <span class="time">04:00</span>
+    </div>
+  </section>
+</div>
+
+<script>
+  import '../scripts/hero.js';
+</script>

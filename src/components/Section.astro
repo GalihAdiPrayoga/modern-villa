@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import section from '../assets/section.webp';
+import { texts } from '../i18n.js';
+
+const t = texts[Astro.currentLocale].cut;
+---
+<section class="cut" id="section">
+  <div class="cut-head"><h2>{t.title}</h2><p>{t.text}</p></div>
+  <figure class="cut-fig">
+    <Image src={section} widths={[480, 800, 1200, section.width]} sizes="(max-width: 800px) 100vw, 1200px" alt={t.alt} />
+    <svg viewBox="0 0 1537 640" aria-hidden="true">
+      <path d="M1512 71V578M1503 71h18M1503 578h18M51 630H1486M51 621v18M1486 621v18M1118 46H1345M1118 37v18M1345 37v18"/>
+      <text x="1500" y="330" text-anchor="end">{t.height}</text><text x="768" y="663" text-anchor="middle">18 m</text><text x="1231" y="32" text-anchor="middle">3 m</text>
+    </svg>
+  </figure>
+  <dl class="nums">{t.nums.map(([value, label]) => <div><dd>{value}</dd><dt>{label}</dt></div>)}</dl>
+</section>

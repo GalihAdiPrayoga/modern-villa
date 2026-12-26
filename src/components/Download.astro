@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import night from '../assets/night.webp';
+import model from '../assets/modern-villa.glb?url';
+import { texts } from '../i18n.js';
+
+const t = texts[Astro.currentLocale].end;
+---
+<section class="end" id="download">
+  <h2>{t.title}</h2>
+  <div>
+    <p>{t.text}</p>
+    <a class="btn" href={model} download="modern-villa.glb">{t.button}</a><a href="#top">{t.back}</a>
+  </div>
+  <figure class="shot"><Image src={night} widths={[480, 800, night.width]} sizes="(max-width: 800px) 100vw, 1300px" alt={t.alt} /></figure>
+</section>
